@@ -1,0 +1,413 @@
+- id: mod-monad-async-execution
+  slug: monad-async-execution
+  title: Monad Async Execution
+  summary: Start with the execution model so reserve balance has context.
+  order: 1
+  lesson:
+    - Monad separates the act of agreeing on transaction order from the act of executing those transactions. That separation is central to Monad's design.
+    - Once execution can trail consensus, the network has to care about what an account is allowed to spend before the final execution state catches up.
+    - Reserve balance is easier to understand after this point. It is not an arbitrary wallet rule; it is part of how Monad handles delayed execution safely.
+  learn:
+    - Why delayed execution creates an accounting problem.
+    - Why reserve balance belongs in the execution model, not only wallet UX.
+    - Why the next lesson starts with the 10 MON reserve rule.
+  termDefinitions:
+    - term: Consensus
+      definition: The network process that agrees on transaction order.
+    - term: Execution
+      definition: The process that applies ordered transactions and changes account state.
+    - term: Delayed state
+      definition: The gap created when execution trails the agreed transaction order.
+  resources:
+    - res-monad-async-execution-summary
+  keyTerms:
+    - async execution
+    - consensus
+    - delayed state
+  relatedFindings: []
+  relatedExperiments: []
+  openQuestions: []
+- id: mod-reserve-balance
+  slug: reserve-balance
+  title: Reserve Balance
+  summary: Learn why reserve balance exists, what the 10 MON rule means, and why delegated EOAs are treated carefully.
+  order: 2
+  lesson:
+    - Reserve balance is Monad's answer to a specific problem created by delayed execution. If accounts could spend freely while execution is still catching up, they could create unsafe balance states.
+    - The documented rule centers on a 10 MON reserve. The important nuance is that Monad distinguishes gas spend from value spend, and delegated accounts are handled differently from normal EOAs.
+    - This lesson gives the rule before the lab moves into MIP-4, where contracts can observe whether execution dipped into reserve.
+  learn:
+    - Why Monad needs a reserve balance rule.
+    - What the 10 MON reserve is meant to protect.
+    - Why gas spend, value spend, and delegated EOA behavior have to be separated.
+  termDefinitions:
+    - term: Reserve balance
+      definition: A balance floor Monad uses to prevent unsafe account spend during delayed execution.
+    - term: Gas spend
+      definition: MON spent to pay for transaction execution.
+    - term: Value spend
+      definition: MON moved by the transaction's own behavior.
+    - term: Delegated EOA
+      definition: An externally owned account that temporarily executes code through EIP-7702.
+  resources:
+    - res-reserve-balance-why
+    - res-monad-reserve-docs
+    - res-reserve-balance-gas-vs-value
+    - res-reserve-balance-emptying-exception
+    - res-reserve-balance-delegated-eoas
+  keyTerms:
+    - reserve balance
+    - 10 MON
+    - gas spend
+    - value spend
+    - delegated EOA
+  relatedFindings:
+    - finding-reserve-threshold-documented
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  openQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+- id: mod-eip-7702-delegated-eoas
+  slug: eip-7702-delegated-eoas
+  title: EIP-7702 Delegated EOAs
+  summary: Understand why EIP-7702 changes the reserve-balance question by separating authority, sender, and sponsor roles.
+  order: 3
+  lesson:
+    - EIP-7702 lets an EOA temporarily behave like an account with executable code. That makes an EOA look more like a smart account during the transaction.
+    - The transaction can also involve different roles. One account can authorize code, another can submit the transaction, and a sponsor can pay for execution.
+    - Those role splits are why reserve-balance testing cannot stop at normal EOA behavior. The lab needs to ask which account moved, which account paid gas, and which path MIP-4 observed.
+  learn:
+    - What an EIP-7702 authorization-list transaction is.
+    - Why type 0x04 transactions matter for the lab.
+    - Why sponsored execution creates a sender-vs-sponsor research question.
+  termDefinitions:
+    - term: Authorization list
+      definition: The EIP-7702 data that lets an EOA temporarily use delegated code.
+    - term: Authority
+      definition: The EOA that authorizes delegated code.
+    - term: Sponsor
+      definition: An account that can submit or pay for a transaction on someone else's behalf.
+  resources:
+    - res-eip-7702-abstract
+    - res-eip-7702-set-code-transaction
+    - res-eip-7702-sponsored-relayers
+  keyTerms:
+    - EIP-7702
+    - authorization list
+    - type 0x04 transaction
+    - sponsor
+  relatedFindings:
+    - finding-mip4-precompile-live
+    - finding-mip4-input-validation
+  relatedExperiments: []
+  openQuestions: []
+- id: mod-mip4-introspection
+  slug: mip4-introspection
+  title: MIP-4 Introspection
+  summary: Learn what MIP-4 exposes and why dippedIntoReserve is not just a raw balance check.
+  order: 4
+  lesson:
+    - MIP-4 adds a precompile that lets contracts ask whether execution has dipped into reserve. That makes reserve behavior observable inside a transaction.
+    - The key mistake is to treat dippedIntoReserve as a simple balance query. The lab treats it as an execution-state signal.
+    - This lesson connects the MIP text to the practical mental model used by the tests.
+  learn:
+    - What MIP-4 adds to Monad.
+    - Why dippedIntoReserve is transaction-scoped.
+    - Why a false-to-true-to-false trace can make sense during one transaction.
+  termDefinitions:
+    - term: Precompile
+      definition: A built-in contract-like interface exposed by the chain.
+    - term: dippedIntoReserve
+      definition: The MIP-4 call that reports whether execution has dipped into reserve.
+    - term: Transaction-scoped signal
+      definition: A result that depends on what happened during the transaction, not only one current balance read.
+  resources:
+    - res-mip4-abstract
+    - res-mip4-motivation
+    - res-mip4-specification
+    - res-mip4-semantics
+    - res-internal-mip4-quick-reference
+    - res-internal-mip4-actual-check
+    - res-internal-mip4-transaction-wide
+    - res-internal-mip4-mid-transaction
+  keyTerms:
+    - MIP-4
+    - dippedIntoReserve
+    - precompile
+    - transaction-scoped signal
+  relatedFindings:
+    - finding-mip4-precompile-live
+    - finding-mip4-input-validation
+    - finding-first-true-dipped-into-reserve
+    - finding-standard-foundry-gap
+    - finding-monad-foundry-simulates-precompile
+  relatedExperiments: []
+  openQuestions: []
+- id: mod-lab-setup-and-probes
+  slug: lab-setup-and-probes
+  title: Lab Results and Probes
+  summary: Read the working group's current factual base before drawing conclusions from individual tests.
+  order: 5
+  lesson:
+    - The lab is not just collecting links. It separates documented behavior, observed Testnet behavior, local simulation behavior, and open questions.
+    - The safest place to begin is the current known-facts set, then the semantics review and state-machine matrix.
+    - This lesson teaches how to read the lab's evidence without turning one successful test into a universal rule.
+  learn:
+    - Where the current facts are recorded.
+    - How the lab separates docs, tests, inference, and unknowns.
+    - Why a state-machine matrix is useful for reserve-balance research.
+  termDefinitions:
+    - term: Known fact
+      definition: A statement the lab currently treats as backed by documentation or observed evidence.
+    - term: Probe
+      definition: A contract or script path used to observe reserve behavior.
+    - term: State transition
+      definition: A change from one balance or reserve state to another during a transaction.
+  resources:
+    - res-lab-readme-results
+    - res-known-facts
+    - res-semantics-review
+    - res-minimum-conditions
+    - res-state-machine-matrix
+  keyTerms:
+    - known facts
+    - semantics
+    - state transition
+    - probe
+  relatedFindings: []
+  relatedExperiments: []
+  openQuestions: []
+- id: mod-boundary-experiments
+  slug: boundary-experiments
+  title: Boundary Tests
+  summary: Inspect the tested threshold path before generalizing the reserve rule.
+  order: 6
+  lesson:
+    - Boundary tests ask where the reserve signal changes. In the tested path, exactly 10 MON and just below 10 MON behaved differently.
+    - That matters because a threshold rule can be misunderstood by a single off-by-one assumption.
+    - This lesson shows why the lab treats the tested path as evidence, while still leaving room for other sender, sponsor, and account-class variants.
+  learn:
+    - Why exact-boundary tests matter.
+    - What the current threshold evidence says.
+    - Why one boundary result should not be overgeneralized.
+  termDefinitions:
+    - term: Threshold
+      definition: The value where behavior changes from one outcome to another.
+    - term: Below 10 MON
+      definition: The tested state that triggered the reserve signal in the current path.
+    - term: Reproduction script
+      definition: A script that lets the same test path be run again.
+  resources:
+    - res-boundary-issue
+    - res-boundary-suite-script
+  keyTerms:
+    - threshold
+    - below 10 MON
+    - reproduction script
+  relatedFindings:
+    - finding-boundary-exact-10
+    - finding-boundary-below-10
+  relatedExperiments: []
+  openQuestions: []
+- id: mod-below-reserve-initial-state
+  slug: below-reserve-initial-state
+  title: Below-Reserve Initial State
+  summary: Track what remains open when an account starts below reserve.
+  order: 7
+  lesson:
+    - Starting below reserve is different from crossing below reserve during execution. The current matrix should not treat those as the same case.
+    - This lesson marks the question clearly so readers understand what is known and what still needs evidence.
+    - The point is not to guess the rule. The point is to define the next test carefully.
+  learn:
+    - Why starting below reserve is a separate question.
+    - What evidence is still missing.
+    - How this fits into the broader state-machine matrix.
+  termDefinitions:
+    - term: Initial balance
+      definition: The account balance before the tested transaction begins.
+    - term: Below reserve
+      definition: A balance lower than the documented reserve threshold.
+    - term: Unchanged balance
+      definition: A path where execution does not lower the balance further.
+  resources:
+    - res-below-reserve-issue
+  keyTerms:
+    - below reserve
+    - initial balance
+    - unchanged balance
+  relatedFindings: []
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  openQuestions:
+    - oq-below-reserve-initial-state
+- id: mod-sender-vs-sponsor
+  slug: sender-vs-sponsor
+  title: Sender vs Sponsor
+  summary: Compare sponsor-submitted and authority-submitted delegated EOA execution without overstating one path.
+  order: 8
+  lesson:
+    - EIP-7702 lets the account that authorizes code differ from the account that submits or pays for the transaction.
+    - The tested sender-vs-sponsor path asks whether that role split changes the observed reserve signal.
+    - The current result is useful, but narrow. It says something about the tested path, not every possible sender and sponsor variant.
+  learn:
+    - Why sender, sponsor, and authority are separate roles.
+    - What the current comparison tested.
+    - Why gas accounting makes the authority-submitted path different even when the signal still fires.
+  termDefinitions:
+    - term: Sender
+      definition: The account submitting the transaction.
+    - term: Sponsor
+      definition: The account that submits or pays for a delegated execution path.
+    - term: Authority
+      definition: The EOA whose delegated code is being executed.
+    - term: Gas payer
+      definition: The account whose balance pays transaction gas.
+  resources:
+    - res-sender-sponsor-issue
+    - res-sender-sponsor-script
+  keyTerms:
+    - sender
+    - sponsor
+    - authority
+    - gas payer
+  relatedFindings:
+    - finding-sender-sponsor-tested-path
+  relatedExperiments: []
+  openQuestions:
+    - oq-sender-sponsor-variants
+- id: mod-foundry-vs-testnet-divergence
+  slug: foundry-vs-testnet-divergence
+  title: Foundry vs Testnet Divergence
+  summary: Understand why Testnet evidence matters when local simulation does not reproduce reserve tracking.
+  order: 9
+  lesson:
+    - Local testing is useful, but the recorded local path did not reproduce the same reserve-tracking behavior seen on Testnet.
+    - That does not mean local tooling is useless. It means readers need to know which behavior local tooling reproduced and which behavior still required Testnet evidence.
+    - This lesson prevents the site from presenting local simulation and Testnet observation as interchangeable.
+  learn:
+    - What local Monad Foundry reproduced.
+    - What it did not reproduce in the recorded path.
+    - Why the lab treats Testnet transaction evidence as important.
+  termDefinitions:
+    - term: Fidelity
+      definition: How closely a local test environment matches observed network behavior.
+    - term: Testnet evidence
+      definition: Evidence from a real transaction on Monad Testnet.
+    - term: Simulation gap
+      definition: A difference between local test behavior and network behavior.
+  resources:
+    - res-monad-foundry-docs
+    - res-foundry-fidelity
+    - res-foundry-issue
+  keyTerms:
+    - Foundry
+    - Testnet
+    - fidelity
+    - simulation
+  relatedFindings:
+    - finding-standard-foundry-gap
+    - finding-monad-foundry-simulates-precompile
+  relatedExperiments: []
+  openQuestions:
+    - oq-foundry-testnet-gap
+- id: mod-erc4337-wallet-relevance
+  slug: erc4337-wallet-relevance
+  title: ERC-4337 and Wallet Relevance
+  summary: Connect reserve balance behavior to smart accounts, bundlers, sponsored flows, and wallet UX.
+  order: 10
+  lesson:
+    - Reserve balance is not only a protocol curiosity. It can affect account abstraction, sponsored flows, and wallet behavior.
+    - ERC-4337 introduces bundlers and paymasters, which makes sender and sponsor questions more practical.
+    - This lesson explains why the lab's narrow tests can matter to wallet and smart-account systems.
+  learn:
+    - Why account abstraction makes sponsor flows more important.
+    - Why bundlers and paymasters may care about reserve-state behavior.
+    - How an external wallet issue connects the research to user-facing tooling.
+  termDefinitions:
+    - term: ERC-4337
+      definition: An account-abstraction standard built around user operations, bundlers, and paymasters.
+    - term: Bundler
+      definition: An actor that packages user operations for execution.
+    - term: Paymaster
+      definition: A component that can sponsor gas for account-abstraction flows.
+  resources:
+    - res-erc4337-plan
+    - res-eip-4337
+    - res-metamask-42068
+  keyTerms:
+    - ERC-4337
+    - account abstraction
+    - bundler
+    - wallet UX
+  relatedFindings: []
+  relatedExperiments: []
+  openQuestions:
+    - oq-wallet-bundler-impact
+- id: mod-formal-specs-and-proofs
+  slug: formal-specs-and-proofs
+  title: Formal Specs
+  summary: Use formal sources after the working examples make the rule easier to understand.
+  order: 11
+  lesson:
+    - Formal sources are important, but they are not the easiest first stop. They are better once readers already understand the rule, the MIP-4 signal, and the tested paths.
+    - The initial specification proposal helps validate the algorithmic model behind reserve balance.
+    - This lesson positions formal material as a deeper reference rather than a day-one onboarding step.
+  learn:
+    - When to use the initial specification proposal.
+    - Why formal material should be read alongside observed evidence.
+    - Why missing public proof links should stay out of the source list until they resolve.
+  termDefinitions:
+    - term: Formal specification
+      definition: A precise description of expected protocol behavior.
+    - term: Proof
+      definition: A formal argument that a property follows from a model.
+    - term: Algorithm
+      definition: A step-by-step rule used to define protocol behavior.
+  resources:
+    - res-monad-initial-spec-proposal
+  keyTerms:
+    - formal specification
+    - proof
+    - algorithm
+    - assurance
+  relatedFindings: []
+  relatedExperiments: []
+  openQuestions: []
+- id: mod-open-questions
+  slug: open-questions
+  title: Open Questions
+  summary: Keep broader context visible without making it the first thing a reader has to parse.
+  order: 12
+  lesson:
+    - By this point, readers should understand the rule, the observation surface, and the tested paths. Now the unresolved questions can be useful instead of overwhelming.
+    - The forum thread and full repository are context sources. They are not the first source to read, but they help readers continue the research.
+    - This lesson points readers toward the next questions without pretending the lab is complete.
+  learn:
+    - Which context sources are useful after the core path.
+    - Why unresolved questions should stay visible.
+    - How to continue from the guided path into the full repository.
+  termDefinitions:
+    - term: Open question
+      definition: A research question that still needs clearer source or test evidence.
+    - term: Context source
+      definition: A source that helps orient readers but does not by itself settle a finding.
+    - term: Follow-up test
+      definition: A new test designed to close a specific evidence gap.
+  resources:
+    - res-mip4-forum-thread
+    - res-full-source-tree
+  keyTerms:
+    - forum discussion
+    - source tree
+    - unresolved question
+    - follow-up test
+  relatedFindings: []
+  relatedExperiments: []
+  openQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+    - oq-below-reserve-initial-state
+    - oq-sender-sponsor-variants
+    - oq-foundry-testnet-gap
+    - oq-wallet-bundler-impact

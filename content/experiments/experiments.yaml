@@ -1,0 +1,22 @@
+- id: exp-below-reserve-unchanged
+  slug: below-reserve-unchanged
+  title: Below-Reserve Unchanged Case
+  status: partial
+  question: Can a below-reserve delegated EOA complete a path where its balance is unchanged?
+  hypothesis: A path with no ending decrement may behave differently from a drain below reserve.
+  setup: This test needs a reviewed setup note before readers can reproduce it.
+  inputs:
+    - Starting balance
+    - Ending balance
+    - Transaction path
+  expectedResult: The expected behavior still needs to be stated from reviewed test notes.
+  observedResult: The observed behavior still needs reviewed transaction evidence.
+  evidence:
+    - res-monad-reserve-docs
+  reasoning: This entry marks the question and the evidence needed before the result can be explained clearly.
+  conclusion: Open until the relevant transaction evidence is reviewed.
+  limitations:
+    - The transaction evidence has not been added to this page yet.
+  transactionHashes: []
+  relatedResources:
+    - res-monad-reserve-docs

@@ -1,0 +1,88 @@
+- id: oq-reserve-sampling
+  slug: reserve-sampling-semantics
+  question: How should reserve balance sampling be explained to new protocol researchers?
+  status: open
+  whyItMatters: Readers need a clear explanation of what is documented, what has been observed, and what remains uncertain.
+  currentStatus: Open until more source material and test notes are reviewed.
+  missingEvidence:
+    - A plain-language explanation of the exact execution moment being sampled.
+    - Reviewed examples that show false, true, and restored false states.
+  relatedResources:
+    - res-monad-reserve-docs
+    - res-mip4-semantics
+    - res-state-machine-matrix
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+- id: oq-account-class-boundaries
+  slug: account-class-boundaries
+  question: Which account classes are inside or outside the reserve-balance rule?
+  status: open
+  whyItMatters: Readers need to know when the rule applies to normal EOAs, delegated EOAs, contracts, and special emptying cases.
+  currentStatus: The docs describe important distinctions, but the site still needs a concise account-class map backed by sources and tests.
+  missingEvidence:
+    - A reviewed table separating undelegated EOAs, delegated EOAs, and smart contracts.
+    - Test evidence for account classes not covered by the current delegated EOA path.
+  relatedResources:
+    - res-reserve-balance-emptying-exception
+    - res-reserve-balance-delegated-eoas
+    - res-state-machine-matrix
+  relatedExperiments: []
+- id: oq-below-reserve-initial-state
+  slug: below-reserve-initial-state
+  question: What happens when a delegated EOA starts below reserve before the transaction begins?
+  status: open
+  whyItMatters: Starting below reserve is different from crossing below reserve during execution, and the site should not collapse those cases.
+  currentStatus: The below-reserve case is tracked, but the reviewed transaction evidence is not yet complete on the site.
+  missingEvidence:
+    - A reviewed unchanged-balance below-reserve transaction.
+    - A reviewed further-decrement below-reserve transaction.
+    - A comparison against the above-reserve-to-below-reserve true path.
+  relatedResources:
+    - res-below-reserve-issue
+    - res-state-machine-matrix
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+- id: oq-sender-sponsor-variants
+  slug: sender-sponsor-variants
+  question: Do sender and sponsor roles matter outside the tested path?
+  status: open
+  whyItMatters: The tested sender-vs-sponsor comparison is useful, but wallet and relayer flows need to know where the result stops.
+  currentStatus: One current-balance comparison produced the same reserve signal in both sender modes, but other variants remain untested.
+  missingEvidence:
+    - Exact-boundary sender-vs-sponsor comparison.
+    - Below-reserve initial-state sender-vs-sponsor comparison.
+    - A clear explanation of how gas payment changes the authority-submitted path.
+  relatedResources:
+    - res-sender-sponsor-issue
+    - res-sender-sponsor-script
+  relatedExperiments: []
+- id: oq-foundry-testnet-gap
+  slug: foundry-testnet-gap
+  question: What exactly differs between local Monad Foundry delegation and real Testnet authorization-list transactions?
+  status: open
+  whyItMatters: Readers should know when local tests are enough and when Testnet evidence is required.
+  currentStatus: Local testing reproduced delegated code routing, but not the reserve-state transition observed on Testnet.
+  missingEvidence:
+    - A minimal local reproduction that either matches Testnet or isolates the missing behavior.
+    - Tooling notes explaining which Monad Foundry features are expected to cover EIP-7702 reserve tracking.
+    - A side-by-side trace of local and Testnet execution.
+  relatedResources:
+    - res-monad-foundry-docs
+    - res-foundry-fidelity
+    - res-foundry-issue
+  relatedExperiments: []
+- id: oq-wallet-bundler-impact
+  slug: wallet-bundler-impact
+  question: What should wallets, bundlers, and paymasters do with the MIP-4 signal?
+  status: open
+  whyItMatters: Reserve-balance behavior can affect sponsored flows and account-abstraction UX, but the site should not imply production guidance before the evidence is reviewed.
+  currentStatus: The site has context sources for ERC-4337 and a wallet issue, but not a reviewed recommendation.
+  missingEvidence:
+    - A concrete wallet or bundler scenario that depends on dippedIntoReserve.
+    - A reviewed paymaster or relayer flow.
+    - Clear guidance on what should be warned, blocked, or surfaced to users.
+  relatedResources:
+    - res-erc4337-plan
+    - res-eip-4337
+    - res-metamask-42068
+  relatedExperiments: []

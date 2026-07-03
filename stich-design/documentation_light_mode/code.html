@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Documentation - Scholarly AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1c1b1b",
+                        "on-primary-fixed": "#1c0062",
+                        "primary-fixed-dim": "#cabeff",
+                        "background": "#fcf9f8",
+                        "surface-dim": "#dcd9d9",
+                        "surface-tint": "#6042d6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#745c00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "surface": "#fcf9f8",
+                        "on-tertiary-container": "#ffce64",
+                        "inverse-primary": "#cabeff",
+                        "surface-bright": "#fcf9f8",
+                        "tertiary-fixed-dim": "#fbbc00",
+                        "inverse-surface": "#313030",
+                        "on-surface-variant": "#484554",
+                        "secondary": "#735c00",
+                        "on-tertiary-fixed": "#261a00",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-background": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "inverse-on-surface": "#f3f0ef",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fed65b",
+                        "outline": "#797586",
+                        "on-primary-container": "#d8ceff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e6deff",
+                        "surface-container-highest": "#e5e2e1",
+                        "tertiary-container": "#765700",
+                        "secondary-fixed-dim": "#e9c349",
+                        "tertiary": "#594100",
+                        "on-primary-fixed-variant": "#4723be",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container-low": "#f6f3f2",
+                        "surface-container": "#f0eded",
+                        "on-primary": "#ffffff",
+                        "primary": "#451ebb",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#eae7e7",
+                        "tertiary-fixed": "#ffdfa0",
+                        "outline-variant": "#c9c4d7",
+                        "primary-container": "#5d3fd3",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width-app": "1440px",
+                        "sm": "0.5rem",
+                        "md": "1rem",
+                        "xl": "2.5rem",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "lg": "1.5rem",
+                        "margin-safe": "32px",
+                        "xs": "0.25rem",
+                        "max-width-content": "720px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Literata"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Literata"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "headline-xl": ["Literata"],
+                        "headline-md": ["Literata"],
+                        "label-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #FDFBF7; /* Ivory canvas as per style guidance */
+        }
+        
+        /* Typography Scale Implementation */
+        .font-body-lg { font-family: 'Hanken Grotesk', sans-serif; font-size: 18px; line-height: 28px; font-weight: 400; }
+        .text-body-lg { font-family: 'Hanken Grotesk', sans-serif; font-size: 18px; line-height: 28px; font-weight: 400; }
+        
+        .font-label-sm { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.05em; font-weight: 500; }
+        .text-label-sm { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 14px; letter-spacing: 0.05em; font-weight: 500; }
+        
+        .font-headline-lg-mobile { font-family: 'Literata', serif; font-size: 28px; line-height: 36px; font-weight: 600; }
+        .text-headline-lg-mobile { font-family: 'Literata', serif; font-size: 28px; line-height: 36px; font-weight: 600; }
+        
+        .font-body-md { font-family: 'Hanken Grotesk', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+        .text-body-md { font-family: 'Hanken Grotesk', sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; }
+        
+        .font-headline-lg { font-family: 'Literata', serif; font-size: 32px; line-height: 40px; letter-spacing: -0.01em; font-weight: 600; }
+        .text-headline-lg { font-family: 'Literata', serif; font-size: 32px; line-height: 40px; letter-spacing: -0.01em; font-weight: 600; }
+        
+        .font-body-sm { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; }
+        .text-body-sm { font-family: 'Hanken Grotesk', sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; }
+        
+        .font-headline-xl { font-family: 'Literata', serif; font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
+        .text-headline-xl { font-family: 'Literata', serif; font-size: 48px; line-height: 56px; letter-spacing: -0.02em; font-weight: 700; }
+        
+        .font-headline-md { font-family: 'Literata', serif; font-size: 24px; line-height: 32px; font-weight: 600; }
+        .text-headline-md { font-family: 'Literata', serif; font-size: 24px; line-height: 32px; font-weight: 600; }
+        
+        .font-label-md { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 16px; letter-spacing: 0.02em; font-weight: 500; }
+        .text-label-md { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 16px; letter-spacing: 0.02em; font-weight: 500; }
+
+        /* Code block styling */
+        pre {
+            background-color: #FDFBF7;
+            border: 1px solid #E5E1DA; /* Muted Sand */
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+        
+        /* Annotation Accent */
+        .annotation-mark {
+            border-left: 4px solid #fed65b; /* Muted Gold / secondary-container */
+        }
+    </style>
+</head>
+<body class="text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-background/80 dark:bg-background/80 backdrop-blur-md sticky top-0 w-full border-b border-outline-variant dark:border-outline z-50">
+<div class="flex justify-between items-center h-16 px-gutter max-w-max-width-app mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                Scholarly AI
+            </div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Product</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Research</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Pricing</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-body-md text-body-md" href="#">Docs</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant">
+<span class="material-symbols-outlined">light_mode</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-lg transition-all duration-200 ease-in-out text-on-surface-variant">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-max-width-app mx-auto w-full">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col py-lg bg-surface-container-low dark:bg-surface-dim h-screen w-64 sticky top-16 border-r border-outline-variant dark:border-outline shrink-0">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-sm mb-xs">
+<img alt="Project Logo" class="w-8 h-8 rounded" data-alt="A minimalist, geometric, dark purple and ivory abstract icon representing a scholarly monogram or mathematical symbol, set against a pure white background, emitting a subtle premium academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCOGIfh5_r0_dkugYVeMPrEq3M-z5BogaEoWbr7OC7ne-jrnxkAaR9kBmtoA2dNyLfEH0k5BNnSB32VnNYHt2lw7xmBeXsdIrC5ZX839XAyh4Fjy2FGtzCG_xOEpo6kI5MXK5fCfaH3vq8bhXXHbpZyV8w8ShzTZVqfUoOkZUjAwoK37f_WwYsW2xaKHVySzZ-83BvbRyUtqgmc0Ssc43RNPk_Ob8oCuSnnekaPndhu1hBZMvndUs"/>
+<h2 class="font-headline-md text-headline-md text-on-surface dark:text-on-surface">Documentation</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-10">v2.4.0</span>
+</div>
+<nav class="flex-1 flex flex-col gap-1 pr-4">
+<a class="flex items-center gap-3 px-4 py-2 bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-r-full font-bold font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+                    Introduction
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container rounded-r-full font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span>
+                    Core Concepts
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container rounded-r-full font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">code</span>
+                    API Reference
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container rounded-r-full font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+                    Architecture
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container rounded-r-full font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+                    Security
+                </a>
+</nav>
+<div class="px-md mt-auto mb-md">
+<button class="w-full bg-surface-container-lowest border border-outline-variant text-on-surface py-2 rounded-lg font-label-md text-label-md hover:border-outline transition-colors">
+                    Developer Portal
+                </button>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4 flex flex-col gap-1 pr-4">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container rounded-r-full font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container rounded-r-full font-label-md text-label-md transition-transform duration-300" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                    Settings
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-gutter py-xl md:py-margin-safe max-w-max-width-content mx-auto w-full">
+<article class="space-y-xl">
+<!-- Page Header -->
+<header class="space-y-md">
+<div class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Getting Started</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface hidden md:block">Introduction to Scholarly AI</h1>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface md:hidden">Introduction to Scholarly AI</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Scholarly AI provides a robust, high-performance infrastructure for executing deep research queries against academic corpuses. This documentation outlines the core principles of interacting with our retrieval network and managing transactional state.
+                    </p>
+</header>
+<!-- Key Insight Annotation -->
+<div class="bg-surface-container-lowest border border-[#E5E1DA] rounded-lg p-md annotation-mark">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-tertiary-container mt-1">info</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-xs">Architecture Note</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                                All queries are processed asynchronously to ensure high availability. Read operations do not block write transactions on the primary node.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Section: Authentication -->
+<section class="space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface hidden md:block border-b border-outline-variant pb-xs">Authentication Overview</h2>
+<h2 class="font-headline-md text-headline-md text-on-surface md:hidden border-b border-outline-variant pb-xs">Authentication Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Before initiating a research session, clients must authenticate using a short-lived Bearer token. Tokens are generated via the central identity provider and must be included in the <code>Authorization</code> header of all requests.
+                    </p>
+<div class="space-y-sm">
+<div class="flex justify-between items-end mb-1">
+<span class="font-label-md text-label-md text-on-surface">cURL Example</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline">Copy Code</button>
+</div>
+<pre class="text-on-surface"><code class="font-label-md text-label-md">curl -X POST https://api.scholarly.ai/v2/auth \
+  -H "Content-Type: application/json" \
+  -d '{
+    "client_id": "sci_prod_9a8b7c",
+    "client_secret": "******"
+  }'</code></pre>
+</div>
+</section>
+<!-- Bento Grid: Core Concepts -->
+<section class="space-y-md pt-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Core Infrastructure</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-[#E5E1DA] rounded-xl p-lg hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center mb-md group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary">hub</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-sm">Neural Nodes</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                                Distributed processing units responsible for semantic vector searches across the ingest pipeline.
+                            </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-[#E5E1DA] rounded-xl p-lg hover:border-outline-variant transition-colors group cursor-pointer">
+<div class="w-10 h-10 bg-secondary-container rounded flex items-center justify-center mb-md group-hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-on-secondary-container group-hover:text-on-secondary">database</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-sm">Ledger State</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                                Immutable record of all analytical queries, ensuring reproducible research paths.
+                            </p>
+</div>
+</div>
+</section>
+<!-- Section: Transaction Verification -->
+<section class="space-y-md pt-md">
+<h3 class="font-headline-md text-headline-md text-on-surface border-b border-outline-variant pb-xs">Transaction Verification</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Upon successful ingestion of a dataset, the system returns a cryptographic hash confirming the state mutation. You can use this hash to verify the integrity of the data at a later date.
+                    </p>
+<!-- Transaction Hash Display -->
+<div class="bg-surface-container-low rounded-lg p-md flex flex-col md:flex-row md:items-center justify-between gap-md border border-[#E5E1DA]">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Latest Block Hash</span>
+<div class="font-label-md text-label-md text-on-surface break-all">
+                                0x8f4b9a2c7d...3e1f0a9b8c
+                            </div>
+</div>
+<span class="px-3 py-1 bg-tertiary-container/10 text-tertiary-container font-label-sm text-label-sm rounded-full w-fit">Verified</span>
+</div>
+</section>
+</article>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full bottom-0 border-t border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-dim z-40 relative">
+<div class="py-xl px-gutter max-w-max-width-app mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-label-md text-label-md uppercase tracking-widest text-on-surface dark:text-on-surface">
+                Scholarly AI
+            </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                © 2024 Monad Scholarly Systems. Built for deep research.
+            </div>
+<nav class="flex gap-lg">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Terms</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Changelog</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Status</a>
+</nav>
+</div>
+</footer>
+</body></html>

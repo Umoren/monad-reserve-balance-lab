@@ -1,0 +1,181 @@
+- id: finding-reserve-threshold-documented
+  slug: reserve-balance-threshold
+  statement: Monad documents a 10 MON reserve rule for account balance behavior.
+  status: verified
+  summary: The official reserve-balance documentation gives readers the starting rule before the lab moves into edge cases.
+  evidenceSources:
+    - res-monad-reserve-docs
+    - res-reserve-balance-delegated-eoas
+  supportingExperiments: []
+  reasoning: The source material describes the reserve-balance rule and calls out delegated EOA behavior as a special area to understand carefully.
+  conclusion: Treat 10 MON as the documented reserve-balance threshold for the learning path.
+  limitations:
+    - The documentation gives the starting rule, not every execution-path detail.
+    - Edge cases still need to be read through the test evidence.
+  doesNotProve:
+    - That every delegated EOA path behaves the same way.
+    - That a simple balance check explains every MIP-4 result.
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+- id: finding-mip4-precompile-live
+  slug: mip4-precompile-live-on-testnet
+  statement: The MIP-4 precompile is callable on Monad Testnet.
+  status: verified
+  summary: A direct Testnet call to the documented precompile address returned a valid ABI-encoded boolean.
+  evidenceSources:
+    - res-known-facts
+    - res-mip4-specification
+  supportingExperiments: []
+  reasoning: The MIP identifies the precompile interface, and the lab notes record a successful Testnet call to that address.
+  conclusion: Readers can treat MIP-4 as live on the tested Monad Testnet environment.
+  limitations:
+    - This only confirms the precompile can be called and returns a boolean.
+    - It does not explain when the boolean becomes true.
+  doesNotProve:
+    - That every reserve-balance state has been mapped.
+    - That local tooling matches Testnet behavior.
+  relatedOpenQuestions:
+    - oq-foundry-testnet-gap
+- id: finding-mip4-input-validation
+  slug: mip4-input-validation-matches-spec
+  statement: Malformed MIP-4 calldata is rejected on Monad Testnet.
+  status: verified
+  summary: The lab sent malformed calldata to the precompile and observed the expected invalid-input failure.
+  evidenceSources:
+    - res-known-facts
+    - res-mip4-specification
+  supportingExperiments: []
+  reasoning: The observed revert matches the input rules described by the MIP-4 specification.
+  conclusion: The tested input-validation path matches the specification.
+  limitations:
+    - This finding covers malformed calldata only.
+    - It does not cover every possible precompile call pattern.
+  doesNotProve:
+    - That all MIP-4 semantics have been verified.
+    - That callers should rely on malformed input as a feature.
+  relatedOpenQuestions:
+    - oq-foundry-testnet-gap
+- id: finding-standard-foundry-gap
+  slug: standard-foundry-does-not-simulate-mip4
+  statement: Standard Foundry does not simulate the Monad MIP-4 precompile.
+  status: verified
+  summary: The standard Foundry path treated the MIP-4 address as a non-contract address instead of simulating Monad-specific behavior.
+  evidenceSources:
+    - res-foundry-fidelity
+    - res-known-facts
+  supportingExperiments: []
+  reasoning: Standard Foundry does not include Monad-specific precompile behavior, so it cannot be used as the final source of truth for this MIP-4 path.
+  conclusion: Use standard Foundry for general contract work, not as proof of MIP-4 reserve-balance behavior.
+  limitations:
+    - This does not mean every local test is useless.
+    - It only describes the observed MIP-4 simulation gap.
+  doesNotProve:
+    - That Monad Foundry and Testnet always match.
+    - That every Foundry failure points to a protocol problem.
+  relatedOpenQuestions: []
+- id: finding-monad-foundry-simulates-precompile
+  slug: monad-foundry-simulates-mip4-precompile
+  statement: Monad Foundry can simulate the MIP-4 precompile interface.
+  status: verified
+  summary: The Monad Foundry path passed the basic precompile call test that standard Foundry could not simulate.
+  evidenceSources:
+    - res-foundry-fidelity
+    - res-known-facts
+  supportingExperiments: []
+  reasoning: Monad Foundry includes Monad-specific execution behavior, so the same basic precompile call succeeds locally there.
+  conclusion: Monad Foundry is the right local tool for basic MIP-4 precompile simulation.
+  limitations:
+    - The later delegated-EOA reserve-state transition still required Testnet evidence.
+    - A passing local interface test is not the same as a complete state-machine proof.
+  doesNotProve:
+    - That Monad Foundry reproduces every Testnet reserve-balance transition.
+    - That local cheatcode delegation is equivalent to a real authorization-list transaction.
+  relatedOpenQuestions: []
+- id: finding-first-true-dipped-into-reserve
+  slug: first-true-dipped-into-reserve
+  statement: A real delegated EOA path produced dippedIntoReserve() == true on Monad Testnet.
+  status: verified
+  summary: In the observed Testnet path, a delegated EOA moved from 19 MON to 9 MON during execution and MIP-4 returned true during that dip.
+  evidenceSources:
+    - res-known-facts
+    - res-state-machine-matrix
+    - res-reserve-balance-delegated-eoas
+  supportingExperiments: []
+  reasoning: The recorded trace shows false before the drain, true while the balance was below reserve, and false after the balance was restored.
+  conclusion: Crossing from above reserve to below 10 MON is a verified sufficient path for the tested delegated EOA flow.
+  limitations:
+    - This is a sufficient observed path, not a complete reserve-balance state machine.
+    - The finding depends on a real Monad Testnet authorization-list transaction.
+  doesNotProve:
+    - That every below-reserve account returns true.
+    - That every sender, sponsor, or account-class variant behaves the same way.
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+    - oq-below-reserve-initial-state
+    - oq-sender-sponsor-variants
+- id: finding-boundary-exact-10
+  slug: exact-10-mon-boundary-stays-false
+  statement: In the tested boundary path, ending exactly at 10 MON did not trigger the reserve signal.
+  status: verified
+  summary: The boundary suite separates the exact-threshold case from the below-threshold case.
+  evidenceSources:
+    - res-boundary-issue
+    - res-boundary-suite-script
+    - res-state-machine-matrix
+  supportingExperiments: []
+  reasoning: The recorded boundary work treats exactly 10 MON as a different case from 10 MON minus 1 wei.
+  conclusion: For the tested path, the signal changes below 10 MON, not at exactly 10 MON.
+  limitations:
+    - This describes the tested delegated EOA path.
+    - Other account classes and sender paths still need careful comparison.
+  doesNotProve:
+    - That every boundary variant has been exhausted.
+    - That starting below reserve behaves the same as crossing below reserve.
+  relatedOpenQuestions:
+    - oq-below-reserve-initial-state
+    - oq-sender-sponsor-variants
+- id: finding-boundary-below-10
+  slug: below-10-mon-boundary-turns-true
+  statement: In the tested boundary path, dipping just below 10 MON triggered the reserve signal.
+  status: verified
+  summary: The below-threshold boundary case produced the true MIP-4 signal that the exact-threshold case did not.
+  evidenceSources:
+    - res-boundary-issue
+    - res-boundary-suite-script
+    - res-state-machine-matrix
+  supportingExperiments: []
+  reasoning: The boundary evidence compares exact 10 MON with 10 MON minus 1 wei and records the signal change below the threshold.
+  conclusion: For the tested path, below 10 MON is the observed trigger point.
+  limitations:
+    - This is not a full proof for every transaction shape.
+    - The result should stay tied to the tested path until more variants are reviewed.
+  doesNotProve:
+    - That all below-reserve starting states return true.
+    - That all sender and sponsor cases share the same boundary behavior.
+  relatedOpenQuestions:
+    - oq-below-reserve-initial-state
+    - oq-sender-sponsor-variants
+- id: finding-sender-sponsor-tested-path
+  slug: sender-sponsor-tested-path
+  statement: In the tested path, a separate sponsor was not required to observe dippedIntoReserve() == true.
+  status: verified
+  summary: Both the sponsor-submitted and authority-submitted Testnet paths produced a false-to-true-to-false reserve signal.
+  evidenceSources:
+    - res-sender-sponsor-issue
+    - res-sender-sponsor-script
+    - res-state-machine-matrix
+  supportingExperiments: []
+  reasoning: The comparison changed the transaction sender while keeping the same delegated probe shape, and both runs observed the reserve signal when the authority balance dropped below 10 MON.
+  conclusion: For this current-balance comparison, the observed reserve signal does not require a separate sponsor.
+  limitations:
+    - The authority-submitted transaction paid gas from the authority, so its in-probe starting balance was lower than the pre-transaction chain balance.
+    - This is one tested path, not a proof that all sender and sponsor variants are equivalent.
+  doesNotProve:
+    - That sender classification never matters.
+    - That below-reserve initial states behave the same way.
+    - That the result generalizes beyond the tested probe path.
+  relatedOpenQuestions:
+    - oq-sender-sponsor-variants
+    - oq-below-reserve-initial-state

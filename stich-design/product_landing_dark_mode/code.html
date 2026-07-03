@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scholarly AI - Technical Inference Engine</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Fallback for Geist if not loaded locally */
+        @font-face {
+            font-family: 'Geist';
+            src: local('system-ui');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Ambient Glow utilities based on Style Guidance */
+        .ambient-glow-primary {
+            box-shadow: 0 0 30px rgba(208, 188, 255, 0.05); /* primary color */
+        }
+        .ambient-glow-primary:hover {
+            box-shadow: 0 0 40px rgba(208, 188, 255, 0.15);
+        }
+        
+        /* Subtle grid background */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(73, 68, 84, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(73, 68, 84, 0.1) 1px, transparent 1px);
+        }
+    </style>
+<!-- Tailwind Config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#131313",
+                        "surface-tint": "#d0bcff",
+                        "surface-dim": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-fixed": "#23005c",
+                        "primary-fixed-dim": "#d0bcff",
+                        "secondary-fixed": "#ffddb8",
+                        "surface": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-container": "#5b3800",
+                        "on-secondary": "#472a00",
+                        "surface-bright": "#3a3939",
+                        "on-tertiary-container": "#432100",
+                        "inverse-primary": "#6d3bd7",
+                        "error-container": "#93000a",
+                        "inverse-on-surface": "#313030",
+                        "secondary-container": "#ee9800",
+                        "tertiary-fixed-dim": "#ffb77d",
+                        "inverse-surface": "#e5e2e1",
+                        "on-surface-variant": "#cbc3d7",
+                        "secondary": "#ffb95f",
+                        "on-tertiary-fixed": "#2f1500",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "on-tertiary-fixed-variant": "#6e3900",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed": "#e9ddff",
+                        "outline": "#958ea0",
+                        "on-primary-container": "#340080",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#d97707",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "surface-container-highest": "#353534",
+                        "surface-variant": "#353534",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container": "#201f1f",
+                        "tertiary": "#ffb77d",
+                        "on-primary-fixed-variant": "#5516be",
+                        "on-secondary-fixed": "#2a1700",
+                        "outline-variant": "#494454",
+                        "primary-container": "#a078ff",
+                        "on-tertiary": "#4d2600",
+                        "on-primary": "#3c0091",
+                        "primary": "#d0bcff",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed": "#ffdcc3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "margin": "24px",
+                        "2xl": "64px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "max_width": "1280px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xl": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Geist", "sans-serif"],
+                        "headline-md": ["Geist", "sans-serif"],
+                        "label-caps": ["Geist", "sans-serif"],
+                        "body-sm": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "headline-lg-mobile": ["Geist", "sans-serif"],
+                        "code-md": ["JetBrains Mono", "monospace"],
+                        "body-lg": ["Geist", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "code-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col relative overflow-x-hidden">
+<!-- Global Nav Overlay Gradient -->
+<div class="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-primary/5 to-transparent pointer-events-none z-0"></div>
+<!-- TopNavBar (From JSON) -->
+<header class="sticky top-0 w-full bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant dark:border-outline z-50 transition-all duration-200 ease-in-out">
+<div class="flex justify-between items-center h-16 px-gutter max-w-max-width-app mx-auto w-full max-w-[1280px]">
+<!-- Brand -->
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Scholarly AI</span>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-lg">
+<!-- Active Item -->
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-body-md text-body-md" href="#">Product</a>
+<!-- Inactive Items -->
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Research</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Pricing</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#">Docs</a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-sm text-on-surface-variant dark:text-surface-variant">
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-lg transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="light_mode">light_mode</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-lg transition-all flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col relative z-10">
+<!-- Hero Section -->
+<section class="relative pt-[120px] pb-2xl px-gutter flex flex-col items-center justify-center text-center overflow-hidden min-h-[716px]">
+<!-- Background Grid -->
+<div class="absolute inset-0 bg-grid-pattern opacity-50 z-0 pointer-events-none mask-image-radial-gradient"></div>
+<div class="relative z-10 max-w-[800px] flex flex-col items-center gap-lg">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-caps text-label-caps mb-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Monad Engine v2.4 Live
+                </div>
+<h1 class="font-headline-xl text-headline-xl md:text-[64px] md:leading-[72px] tracking-tight text-on-background">
+                    Infrastructure for <br class="hidden md:block"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-fixed">Deep Research</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[600px] mt-sm">
+                    High-density compute environment tailored for cognitive heavy-lifting. Deploy, scale, and analyze complex models with sub-millisecond precision.
+                </p>
+<div class="flex flex-col sm:flex-row items-center gap-md mt-lg">
+<button class="bg-[#8B5CF6] hover:bg-inverse-primary text-white font-body-md text-body-md px-6 py-3 rounded-[4px] transition-all duration-300 flex items-center gap-2 ambient-glow-primary">
+                        Deploy Model
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-[#2D2D2D] hover:border-outline hover:text-on-background text-[#E0E0E0] font-body-md text-body-md px-6 py-3 rounded-[4px] transition-all duration-300">
+                        Read Documentation
+                    </button>
+</div>
+</div>
+<!-- Dashboard Preview / Abstract Image -->
+<div class="mt-2xl w-full max-w-[1024px] relative z-10">
+<div class="rounded-xl border border-outline-variant bg-surface-container-lowest p-2 shadow-2xl shadow-primary/10 overflow-hidden transform perspective-[2000px] rotate-x-[2deg]">
+<div class="w-full h-8 bg-[#1A1A1A] rounded-t-lg border-b border-[#2D2D2D] flex items-center px-4 gap-2">
+<div class="w-3 h-3 rounded-full bg-[#2D2D2D]"></div>
+<div class="w-3 h-3 rounded-full bg-[#2D2D2D]"></div>
+<div class="w-3 h-3 rounded-full bg-[#2D2D2D]"></div>
+</div>
+<img class="w-full h-auto object-cover rounded-b-lg border border-[#2D2D2D] border-t-0" data-alt="A highly complex, sleek dark mode dashboard visualization showing real-time data streams, intricate network graphs with glowing purple nodes, and technical terminal readouts. The aesthetic is ultra-modern, high-precision engineering with deep charcoal backgrounds, sharp white text, and subtle vibrant violet accents indicating active processes. Cinematic, soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXqcW9amQ8DG4gbQ4lXDUTVGA2N5MkhNgdCnvTUSEd6YVUUR5DbdV6juf4-JEFL6FIg7kqk6j1x7va3nbh90yyiYb_-yxHtde81Tu5TCSfhhjKwK57EvhqHqs0fPRT5LX5JPz9-3j5tecOv2fVMxFwGircuVQTzlr7g-M5t_MOZGjGtIKWT4gWaPr9fZ15A8GuK3zgh0p93ooKNSw7qqbTJSdOk_YtuNDQ_7hxMn2APvjYqnjznCY"/>
+</div>
+</div>
+</section>
+<!-- Technical Features (Bento-ish Grid) -->
+<section class="py-2xl px-gutter max-w-[1280px] mx-auto w-full">
+<div class="flex flex-col gap-sm mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-background">System Architecture</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[500px]">Engineered for stability during long-running intensive compute tasks.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="bg-[#1A1A1A] border border-[#2D2D2D] rounded-xl p-lg flex flex-col gap-md transition-all hover:border-outline-variant group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-[#2D2D2D] group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="memory">memory</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Elastic Compute</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automatically scale resources based on query complexity. Zero cold starts.</p>
+</div>
+</div>
+<!-- Card 2 (Span 2) -->
+<div class="md:col-span-2 bg-[#1A1A1A] border border-[#2D2D2D] rounded-xl p-lg flex flex-col md:flex-row gap-lg items-center transition-all hover:border-outline-variant overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
+<div class="flex-1 flex flex-col gap-md z-10">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-[#2D2D2D]">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Vector State Stores</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Millisecond retrieval for billion-scale embeddings using our proprietary HNSW implementation.</p>
+</div>
+<ul class="flex flex-col gap-2 mt-2 border-t border-[#2D2D2D] pt-4">
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-[#E0E0E0] px-3 py-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 99.999% Uptime
+                            </li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm text-[#E0E0E0] px-3 py-1 border-t border-[#2D2D2D]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> &lt;10ms p99 Latency
+                            </li>
+</ul>
+</div>
+<div class="flex-1 w-full h-full min-h-[150px] bg-[#050505] rounded-lg border border-[#2D2D2D] p-4 flex flex-col justify-center relative z-10">
+<!-- Simulated Code Block -->
+<div class="font-code-md text-code-md text-on-surface-variant leading-relaxed">
+<span class="text-inverse-primary">import</span> { Scholarly } <span class="text-inverse-primary">from</span> <span class="text-secondary">'@monad/core'</span>;<br/><br/>
+<span class="text-primary">const</span> client = <span class="text-inverse-primary">new</span> Scholarly();<br/>
+<span class="text-primary">await</span> client.db.query({<br/>
+                              vector: [0.12, 0.84, ...],<br/>
+                              limit: <span class="text-[#ffb77d]">100</span><br/>
+                            });
+                        </div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-[#1A1A1A] border border-[#2D2D2D] rounded-xl p-lg flex flex-col gap-md transition-all hover:border-outline-variant group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-[#2D2D2D] group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Enterprise Security</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">End-to-end encryption, SOC2 Type II certified, and granular RBAC built-in.</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-[#1A1A1A] border border-[#2D2D2D] rounded-xl p-lg flex flex-col gap-md transition-all hover:border-outline-variant group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-[#2D2D2D] group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Global Edge Network</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deploy inference models to 35+ regions instantly via our managed edge layer.</p>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-[#1A1A1A] border border-[#2D2D2D] rounded-xl p-lg flex flex-col gap-md transition-all hover:border-outline-variant group">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary border border-[#2D2D2D] group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Developer API</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comprehensive SDKs for Python, TypeScript, and Rust. Type-safe and fully documented.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="w-full bottom-0 bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant dark:border-outline mt-auto">
+<div class="py-xl px-gutter max-w-max-width-app mx-auto flex flex-col md:flex-row justify-between items-center gap-md max-w-[1280px]">
+<!-- Brand / Copyright -->
+<div class="flex flex-col items-center md:items-start gap-sm">
+<span class="font-label-md text-label-md uppercase tracking-widest text-on-surface dark:text-on-surface">Scholarly AI</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+                    © 2024 Monad Scholarly Systems. Built for deep research.
+                </p>
+</div>
+<!-- Links -->
+<nav class="flex items-center gap-md font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+<a class="hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Privacy</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Terms</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200" href="#">Changelog</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed-dim underline decoration-primary/30 underline-offset-4 transition-all duration-200 flex items-center gap-1" href="#">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Status
+                </a>
+</nav>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,719 @@
+- id: res-monad-async-execution-summary
+  slug: monad-async-execution-summary
+  title: Monad async execution summary
+  sourceType: official-doc
+  module: mod-monad-async-execution
+  status: reference
+  url: https://docs.monad.xyz/monad-arch/consensus/asynchronous-execution#summary
+  referencedSection: Asynchronous Execution - Summary
+  summary: Monad separates consensus from execution, which creates a delayed-state problem that reserve balance helps address.
+  whyItMatters: This gives readers the system context before they learn the reserve rule.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - monad-architecture
+    - async-execution
+  faq: []
+- id: res-reserve-balance-why
+  slug: reserve-balance-why
+  title: Why reserve balance exists
+  sourceType: official-doc
+  module: mod-reserve-balance
+  status: reference
+  url: https://docs.monad.xyz/developer-essentials/reserve-balance#why-is-reserve-balance-needed
+  referencedSection: Why is reserve balance needed?
+  summary: Reserve balance protects the network from accounts overspending while execution is delayed.
+  whyItMatters: This explains the problem before introducing the 10 MON rule.
+  findingsSupported:
+    - finding-reserve-threshold-documented
+  findingsNotProven:
+    - The exact behavior of every delegated EOA execution path.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+  tags:
+    - reserve-balance
+    - official-docs
+  faq: []
+- id: res-monad-reserve-docs
+  slug: reserve-balance-rule
+  title: Reserve balance rule
+  sourceType: official-doc
+  module: mod-reserve-balance
+  status: reference
+  url: https://docs.monad.xyz/developer-essentials/reserve-balance#reserve-balance-as-the-solution
+  referencedSection: Reserve balance as the solution
+  summary: The account must preserve a 10 MON reserve under the documented conditions.
+  whyItMatters: This is the primary rule the rest of the lab tests and explains.
+  findingsSupported:
+    - finding-reserve-threshold-documented
+  findingsNotProven:
+    - The complete MIP-4 state machine.
+    - All sender, sponsor, and delegated-account variants.
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+  tags:
+    - reserve-balance
+    - official-docs
+  faq:
+    - question: Does this source alone settle every reserve-balance question?
+      answer: No. It explains the rule, but the lab still separates documentation from observed Testnet behavior.
+- id: res-reserve-balance-gas-vs-value
+  slug: reserve-balance-gas-vs-value
+  title: Gas spend vs value spend
+  sourceType: official-doc
+  module: mod-reserve-balance
+  status: reference
+  url: https://docs.monad.xyz/developer-essentials/reserve-balance#summary
+  referencedSection: Reserve Balance - Summary
+  summary: Monad distinguishes gas spend from value spend, which matters when sender and sponsor roles split.
+  whyItMatters: This prepares readers for sender-vs-sponsor tests.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - reserve-balance
+    - gas
+    - value-transfer
+  faq: []
+- id: res-reserve-balance-emptying-exception
+  slug: reserve-balance-emptying-exception
+  title: Emptying transaction exception
+  sourceType: official-doc
+  module: mod-reserve-balance
+  status: reference
+  url: https://docs.monad.xyz/developer-essentials/reserve-balance#addressing-the-drawback
+  referencedSection: Addressing the drawback
+  summary: Undelegated EOAs may be allowed to empty below reserve in special cases.
+  whyItMatters: This prevents readers from treating the reserve rule as one universal account behavior.
+  findingsSupported: []
+  findingsNotProven:
+    - Delegated EOA behavior under EIP-7702.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-account-class-boundaries
+  tags:
+    - reserve-balance
+    - exception
+  faq: []
+- id: res-reserve-balance-delegated-eoas
+  slug: reserve-balance-delegated-eoas
+  title: Delegated EOA reserve behavior
+  sourceType: official-doc
+  module: mod-reserve-balance
+  status: reference
+  url: https://docs.monad.xyz/developer-essentials/reserve-balance#eip-7702-delegated-accounts
+  referencedSection: EIP-7702-delegated accounts
+  summary: Delegated EOAs are treated differently from undelegated EOAs when reserve balance is involved.
+  whyItMatters: This is where the working-group experiments become important.
+  findingsSupported:
+    - finding-reserve-threshold-documented
+    - finding-first-true-dipped-into-reserve
+  findingsNotProven:
+    - Which delegated EOA paths trigger dippedIntoReserve in every case.
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-account-class-boundaries
+  tags:
+    - reserve-balance
+    - delegated-eoa
+    - eip-7702
+  faq: []
+- id: res-eip-7702-abstract
+  slug: eip-7702-abstract
+  title: What EIP-7702 is
+  sourceType: specification
+  module: mod-eip-7702-delegated-eoas
+  status: reference
+  url: https://eips.ethereum.org/EIPS/eip-7702#abstract
+  referencedSection: Abstract
+  summary: EIP-7702 lets EOAs temporarily behave like accounts with executable code.
+  whyItMatters: This explains why an EOA can become relevant to smart-account-style reserve behavior.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - eip-7702
+    - delegated-eoa
+  faq: []
+- id: res-eip-7702-set-code-transaction
+  slug: eip-7702-set-code-transaction
+  title: Type-4 transaction shape
+  sourceType: specification
+  module: mod-eip-7702-delegated-eoas
+  status: reference
+  url: https://eips.ethereum.org/EIPS/eip-7702#set-code-transaction
+  referencedSection: Set code transaction
+  summary: Real EIP-7702 authorization-list transactions use type 0x04.
+  whyItMatters: The working-group Testnet paths rely on real authorization-list transactions.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - eip-7702
+    - type-4-transaction
+  faq: []
+- id: res-eip-7702-sponsored-relayers
+  slug: eip-7702-sponsored-relayers
+  title: Sponsored transaction motivation
+  sourceType: specification
+  module: mod-eip-7702-delegated-eoas
+  status: reference
+  url: https://eips.ethereum.org/EIPS/eip-7702#sponsored-transaction-relayers
+  referencedSection: Sponsored transaction relayers
+  summary: EIP-7702 explicitly supports flows where someone else sponsors execution.
+  whyItMatters: This motivates the sender-vs-sponsor question.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - eip-7702
+    - sponsor
+  faq: []
+- id: res-mip4-abstract
+  slug: mip4-abstract
+  title: What MIP-4 adds
+  sourceType: specification
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/monad-crypto/MIPs/blob/main/MIPs/MIP-4.md#abstract
+  referencedSection: Abstract
+  summary: MIP-4 adds a precompile for reserve-balance introspection.
+  whyItMatters: This is the interface the lab uses to observe reserve state.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - precompile
+  faq: []
+- id: res-mip4-motivation
+  slug: mip4-motivation
+  title: Why MIP-4 exists
+  sourceType: specification
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/monad-crypto/MIPs/blob/main/MIPs/MIP-4.md#motivation
+  referencedSection: Motivation
+  summary: Contracts need a way to know whether reserve balance was violated during execution.
+  whyItMatters: This frames MIP-4 as an observation tool, not just a documentation topic.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - motivation
+  faq: []
+- id: res-mip4-specification
+  slug: mip4-specification
+  title: MIP-4 precompile details
+  sourceType: specification
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/monad-crypto/MIPs/blob/main/MIPs/MIP-4.md#specification
+  referencedSection: Specification
+  summary: The MIP defines the precompile address, selector, return value, gas cost, and interface.
+  whyItMatters: This is the technical reference for calls to dippedIntoReserve.
+  findingsSupported:
+    - finding-mip4-precompile-live
+    - finding-mip4-input-validation
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - precompile
+    - interface
+  faq: []
+- id: res-mip4-semantics
+  slug: mip4-semantics
+  title: MIP-4 semantics
+  sourceType: specification
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/monad-crypto/MIPs/blob/main/MIPs/MIP-4.md#semantics
+  referencedSection: Semantics
+  summary: dippedIntoReserve exposes execution-state reserve violation, not just raw balance.
+  whyItMatters: This is the key mental model needed before reading the tests.
+  findingsSupported: []
+  findingsNotProven:
+    - Every observed Testnet transition.
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - semantics
+  faq: []
+- id: res-internal-mip4-quick-reference
+  slug: internal-mip4-quick-reference
+  title: Internal MIP-4 quick reference
+  sourceType: repo-doc
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/mip-4-explained.md#quick-reference
+  referencedSection: Quick Reference
+  summary: A practical summary of the precompile and current working model.
+  whyItMatters: It bridges the MIP text and the lab tests.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - working-notes
+  faq: []
+- id: res-internal-mip4-actual-check
+  slug: internal-mip4-actual-check
+  title: Common wrong model
+  sourceType: repo-doc
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/mip-4-explained.md#42-what-dippedintoreserve-is-actually-checking
+  referencedSection: What dippedIntoReserve is actually checking
+  summary: dippedIntoReserve is not simply asking whether the balance is below 10 MON right now.
+  whyItMatters: This prevents the most common over-simplification.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - mental-model
+  faq: []
+- id: res-internal-mip4-transaction-wide
+  slug: internal-mip4-transaction-wide
+  title: Transaction-level behavior
+  sourceType: repo-doc
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/mip-4-explained.md#43-the-check-is-transaction-wide-not-account-local
+  referencedSection: The check is transaction-wide, not account-local
+  summary: The reserve signal is scoped to the transaction rather than one local account read.
+  whyItMatters: This prepares readers for false-to-true-to-false traces.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - transaction-scope
+  faq: []
+- id: res-internal-mip4-mid-transaction
+  slug: internal-mip4-mid-transaction
+  title: State can change mid-transaction
+  sourceType: repo-doc
+  module: mod-mip4-introspection
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/mip-4-explained.md#45-why-this-can-change-during-a-transaction
+  referencedSection: Why this can change during a transaction
+  summary: Reserve state can change while a transaction executes.
+  whyItMatters: This prepares readers for tests that observe before, during, and after states.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - mip-4
+    - transaction-state
+  faq: []
+- id: res-lab-readme-results
+  slug: lab-readme-results
+  title: Lab repo overview
+  sourceType: repo-doc
+  module: mod-lab-setup-and-probes
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab#results
+  referencedSection: Results
+  summary: The README summarizes what the group has already verified.
+  whyItMatters: It gives readers a quick map before they inspect individual notes and tests.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - lab-overview
+    - results
+  faq: []
+- id: res-known-facts
+  slug: known-facts
+  title: Known facts
+  sourceType: repo-doc
+  module: mod-lab-setup-and-probes
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/known-facts.md
+  summary: The safest factual base for the current working-group research.
+  whyItMatters: Readers should start here before turning observations into broader statements.
+  findingsSupported:
+    - finding-mip4-precompile-live
+    - finding-mip4-input-validation
+    - finding-standard-foundry-gap
+    - finding-monad-foundry-simulates-precompile
+    - finding-first-true-dipped-into-reserve
+  findingsNotProven:
+    - The complete MIP-4 state machine.
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-below-reserve-initial-state
+    - oq-sender-sponsor-variants
+  tags:
+    - known-facts
+    - evidence
+  faq: []
+- id: res-semantics-review
+  slug: semantics-review
+  title: Semantics review
+  sourceType: repo-doc
+  module: mod-lab-setup-and-probes
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/semantics.md
+  summary: Separates documentation, tests, inference, and open questions.
+  whyItMatters: This keeps the site from overstating what the evidence proves.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+    - oq-sender-sponsor-variants
+  tags:
+    - semantics
+    - evidence-hygiene
+  faq: []
+- id: res-minimum-conditions
+  slug: minimum-conditions
+  title: Minimum conditions
+  sourceType: repo-doc
+  module: mod-lab-setup-and-probes
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/minimum-conditions.md
+  summary: Tracks what appears required for dippedIntoReserve to return true.
+  whyItMatters: This helps readers distinguish sufficient conditions from complete rules.
+  findingsSupported: []
+  findingsNotProven:
+    - Necessity across all reserve-balance paths.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+  tags:
+    - conditions
+    - dipped-into-reserve
+  faq: []
+- id: res-state-machine-matrix
+  slug: state-machine-matrix
+  title: State-machine matrix
+  sourceType: repo-doc
+  module: mod-lab-setup-and-probes
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/state-machine-matrix.md
+  summary: The current map of observed reserve-state transitions.
+  whyItMatters: It shows what has been tested and what remains empty.
+  findingsSupported:
+    - finding-first-true-dipped-into-reserve
+    - finding-boundary-exact-10
+    - finding-boundary-below-10
+    - finding-sender-sponsor-tested-path
+  findingsNotProven:
+    - Untested rows in the state matrix.
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+  tags:
+    - state-machine
+    - test-matrix
+  faq: []
+- id: res-boundary-issue
+  slug: boundary-issue
+  title: Boundary issue
+  sourceType: github-issue
+  module: mod-boundary-experiments
+  status: verified
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/issues/1
+  summary: Tracks the tested boundary behavior showing the path triggers below 10 MON, not at exactly 10 MON.
+  whyItMatters: This is one of the clearest tested reserve-balance boundaries.
+  findingsSupported:
+    - finding-boundary-exact-10
+    - finding-boundary-below-10
+  findingsNotProven:
+    - Other sender, sponsor, and account-class combinations.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+  tags:
+    - boundary
+    - issue
+    - threshold
+  faq: []
+- id: res-boundary-suite-script
+  slug: boundary-suite-script
+  title: Boundary suite script
+  sourceType: script
+  module: mod-boundary-experiments
+  status: verified
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/script/run-testnet-boundary-suite.sh
+  summary: Reproduction anchor for the threshold test.
+  whyItMatters: It lets readers connect the boundary result to a concrete command.
+  findingsSupported:
+    - finding-boundary-exact-10
+    - finding-boundary-below-10
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-sender-sponsor-variants
+  tags:
+    - boundary
+    - script
+    - testnet
+  faq: []
+- id: res-below-reserve-issue
+  slug: below-reserve-issue
+  title: Below-reserve initial state
+  sourceType: github-issue
+  module: mod-below-reserve-initial-state
+  status: open
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/issues/2
+  summary: Tracks behavior when the account starts below reserve.
+  whyItMatters: It keeps a key unresolved state visible instead of implying the matrix is complete.
+  findingsSupported: []
+  findingsNotProven:
+    - Behavior for all below-reserve starting states.
+  relatedExperiments:
+    - exp-below-reserve-unchanged
+  relatedOpenQuestions:
+    - oq-below-reserve-initial-state
+  tags:
+    - below-reserve
+    - issue
+  faq: []
+- id: res-sender-sponsor-issue
+  slug: sender-sponsor-issue
+  title: Sender vs sponsor issue
+  sourceType: github-issue
+  module: mod-sender-vs-sponsor
+  status: partial
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/issues/3
+  summary: Tracks sponsor-submitted versus authority-submitted delegated EOA execution.
+  whyItMatters: This is the current role-separation test readers need to understand.
+  findingsSupported:
+    - finding-sender-sponsor-tested-path
+  findingsNotProven:
+    - That all sender and sponsor cases are equivalent.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-sender-sponsor-variants
+  tags:
+    - sender
+    - sponsor
+    - issue
+  faq: []
+- id: res-sender-sponsor-script
+  slug: sender-sponsor-script
+  title: Sender vs sponsor script
+  sourceType: script
+  module: mod-sender-vs-sponsor
+  status: partial
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/codex/research-workflow-docs/script/run-testnet-sender-sponsor-case.sh
+  summary: Reproduction anchor for the current sender-vs-sponsor result.
+  whyItMatters: It shows exactly how the tested path is run.
+  findingsSupported:
+    - finding-sender-sponsor-tested-path
+  findingsNotProven:
+    - General equivalence across every sender and sponsor variant.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-sender-sponsor-variants
+  tags:
+    - sender
+    - sponsor
+    - script
+    - testnet
+  faq: []
+- id: res-monad-foundry-docs
+  slug: monad-foundry-docs
+  title: Monad Foundry docs
+  sourceType: official-doc
+  module: mod-foundry-vs-testnet-divergence
+  status: reference
+  url: https://docs.monad.xyz/tooling-and-infra/toolkits/monad-foundry
+  summary: Official tooling docs for the Monad Foundry fork.
+  whyItMatters: This is the external reference readers need before comparing local simulation with Testnet behavior.
+  findingsSupported:
+    - finding-monad-foundry-simulates-precompile
+  findingsNotProven:
+    - That local Monad Foundry reproduces every Testnet reserve-balance transition.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-foundry-testnet-gap
+  tags:
+    - foundry
+    - monad-foundry
+    - tooling
+  faq:
+    - question: Does this replace Testnet evidence?
+      answer: No. It explains the toolchain, while the lab still separates local simulation from observed Testnet behavior.
+- id: res-foundry-fidelity
+  slug: foundry-fidelity
+  title: Monad Foundry fidelity
+  sourceType: repo-doc
+  module: mod-foundry-vs-testnet-divergence
+  status: partial
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/docs/foundry-fidelity.md
+  summary: Local vm.signAndAttachDelegation reproduced routing, but not reserve tracking in the recorded test.
+  whyItMatters: This explains why Testnet evidence matters for this research.
+  findingsSupported:
+    - finding-standard-foundry-gap
+    - finding-monad-foundry-simulates-precompile
+  findingsNotProven:
+    - That local Monad Foundry can never reproduce reserve tracking.
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-foundry-testnet-gap
+  tags:
+    - foundry
+    - testnet
+    - fidelity
+  faq: []
+- id: res-foundry-issue
+  slug: foundry-issue
+  title: Monad Foundry vs Testnet divergence
+  sourceType: github-issue
+  module: mod-foundry-vs-testnet-divergence
+  status: open
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/issues/4
+  summary: Tracks why local simulation and Testnet evidence diverged in the recorded path.
+  whyItMatters: It tells readers why the lab does not rely on local simulation alone.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-foundry-testnet-gap
+  tags:
+    - foundry
+    - divergence
+    - issue
+  faq: []
+- id: res-erc4337-plan
+  slug: erc4337-plan
+  title: ERC-4337 research plan
+  sourceType: repo-doc
+  module: mod-erc4337-wallet-relevance
+  status: open
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab/blob/main/research/4337-plan.md
+  summary: Explains why reserve balance matters for bundlers, smart accounts, and sponsored flows.
+  whyItMatters: It connects the lab results to account abstraction questions.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-wallet-bundler-impact
+  tags:
+    - erc-4337
+    - account-abstraction
+    - wallet
+  faq: []
+- id: res-eip-4337
+  slug: eip-4337
+  title: EIP-4337
+  sourceType: specification
+  module: mod-erc4337-wallet-relevance
+  status: reference
+  url: https://eips.ethereum.org/EIPS/eip-4337
+  summary: Background for account abstraction and bundler flows.
+  whyItMatters: It helps readers understand why wallet and bundler behavior may care about reserve balance.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-wallet-bundler-impact
+  tags:
+    - erc-4337
+    - account-abstraction
+  faq: []
+- id: res-metamask-42068
+  slug: metamask-42068
+  title: External wallet issue
+  sourceType: external-issue
+  module: mod-erc4337-wallet-relevance
+  status: reference
+  url: https://github.com/MetaMask/metamask-extension/issues/42068
+  summary: External evidence that reserve-balance violations affect wallet and smart-account UX.
+  whyItMatters: It shows that the research question reaches users and wallet tooling.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-wallet-bundler-impact
+  tags:
+    - wallet
+    - metamask
+    - smart-account
+  faq: []
+- id: res-monad-initial-spec-proposal
+  slug: monad-initial-spec-proposal
+  title: Monad Initial Specification Proposal
+  sourceType: specification
+  module: mod-formal-specs-and-proofs
+  status: reference
+  url: https://category-labs.github.io/category-research/monad-initial-spec-proposal.pdf
+  summary: Primary formal source for validating exact algorithms.
+  whyItMatters: It is important, but too dense for the first pass through the learning path.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - formal-spec
+    - algorithms
+  faq: []
+- id: res-mip4-forum-thread
+  slug: mip4-forum-thread
+  title: MIP-4 forum thread
+  sourceType: repo-doc
+  module: mod-open-questions
+  status: reference
+  url: https://forum.monad.xyz/t/mip-4-reserve-balance-introspection/363
+  summary: Background discussion around MIP-4 reserve balance introspection.
+  whyItMatters: It is useful context, but secondary to the MIP text and observed tests.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions:
+    - oq-reserve-sampling
+  tags:
+    - forum
+    - mip-4
+    - background
+  faq: []
+- id: res-full-source-tree
+  slug: full-source-tree
+  title: Full source and test tree
+  sourceType: source-code
+  module: mod-open-questions
+  status: reference
+  url: https://github.com/Cortex-XYZ/monad-mip4-lab
+  summary: The full repository containing contracts, scripts, docs, tests, and notes.
+  whyItMatters: It is best used after readers know which scripts and notes matter.
+  findingsSupported: []
+  findingsNotProven: []
+  relatedExperiments: []
+  relatedOpenQuestions: []
+  tags:
+    - repository
+    - source-code
+    - tests
+  faq: []

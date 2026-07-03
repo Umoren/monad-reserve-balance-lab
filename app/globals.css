@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 37 45% 97%;
+    --foreground: 24 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+    --primary: 257 68% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 42 76% 89%;
+    --secondary-foreground: 37 68% 18%;
+    --muted: 34 28% 91%;
+    --muted-foreground: 255 7% 36%;
+    --accent: 260 64% 93%;
+    --accent-foreground: 257 72% 32%;
+    --warning: 38 91% 49%;
+    --warning-foreground: 28 70% 14%;
+    --success: 150 55% 36%;
+    --success-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 22% 82%;
+    --input: 34 22% 82%;
+    --ring: 257 68% 52%;
+    --radius: 0.5rem;
+    --grid: 34 22% 82%;
+    --code-bg: 36 29% 94%;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 240 8% 7%;
+    --foreground: 30 12% 90%;
+    --card: 240 6% 11%;
+    --card-foreground: 30 12% 90%;
+    --popover: 240 6% 11%;
+    --popover-foreground: 30 12% 90%;
+    --primary: 263 91% 74%;
+    --primary-foreground: 257 83% 18%;
+    --secondary: 36 100% 69%;
+    --secondary-foreground: 32 100% 14%;
+    --muted: 240 5% 16%;
+    --muted-foreground: 260 14% 72%;
+    --accent: 258 22% 20%;
+    --accent-foreground: 263 91% 82%;
+    --warning: 37 92% 52%;
+    --warning-foreground: 30 100% 12%;
+    --success: 150 46% 45%;
+    --success-foreground: 0 0% 100%;
+    --destructive: 4 84% 70%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 10% 28%;
+    --input: 260 10% 28%;
+    --ring: 263 91% 74%;
+    --grid: 260 10% 28%;
+    --code-bg: 240 8% 5%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    margin: 0;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+}
+
+@layer utilities {
+  .font-mono-ui {
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .bg-research-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--grid) / 0.32) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--grid) / 0.32) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .bg-radial-research {
+    background:
+      radial-gradient(circle at 20% 0%, hsl(var(--primary) / 0.12), transparent 34rem),
+      radial-gradient(circle at 82% 10%, hsl(var(--warning) / 0.08), transparent 26rem);
+  }
+}
